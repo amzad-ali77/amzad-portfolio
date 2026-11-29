@@ -5,722 +5,620 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Amzad Ali's Data Analyst portfolio, skills, projects and contact information.">
-<meta name="google-site-verification" content="aVXDwkZe2Mz5tTTRbJU0vCWvxomBjVLxctSIGAJxX7w">
-<meta name="theme-color" content="#17132f">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#17152f">
 <title>Amzad Ali | Data Analyst Portfolio</title>
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
 :root{
- --bg:#17132f;
- --bg2:#211b43;
- --panel:#29234e;
- --panel2:#383064;
- --text:#fbfaff;
- --muted:#c5bfdf;
- --purple:#b69cff;
- --violet:#9671ff;
- --blue:#70a5ff;
- --cyan:#55e1e9;
- --pink:#ee9cf6;
- --border:rgba(206,190,255,.24);
- --shadow:0 20px 45px rgba(8,5,30,.3);
+ --bg:#17152f;
+ --panel:#211e42;
+ --panel2:#29254f;
+ --purple:#a78bfa;
+ --cyan:#67e8f9;
+ --pink:#f0abfc;
+ --white:#f8f7ff;
+ --muted:#b9b5d5;
+ --border:rgba(255,255,255,.12);
 }
-*{margin:0;padding:0;box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{
- min-height:100vh;
- color:var(--text);
- font-family:Inter,Arial,Helvetica,sans-serif;
- line-height:1.65;
- overflow-x:hidden;
- background:
- radial-gradient(ellipse at 10% 5%,rgba(150,113,255,.32),transparent 35%),
- radial-gradient(ellipse at 90% 15%,rgba(85,225,233,.19),transparent 32%),
- radial-gradient(ellipse at 50% 75%,rgba(238,156,246,.10),transparent 40%),
- linear-gradient(135deg,#17132f,#211b43 48%,#192044);
- background-attachment:fixed;
-}
-img{max-width:100%}
-a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
-button,input,textarea{font-family:inherit}
-.container{width:min(1120px,92%);margin:auto}
 
-/* SCROLL BAR */
-.scroll-progress{
- position:fixed;top:0;left:0;height:4px;width:0;
- background:linear-gradient(90deg,#a78bfa,#55e1e9,#ee9cf6);
- z-index:1000;box-shadow:0 0 15px #55e1e988;
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{
+ font-family:Inter,sans-serif;
+ background:var(--bg);
+ color:var(--white);
+ overflow-x:hidden;
+ line-height:1.6;
 }
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background:
+ radial-gradient(circle at 12% 15%,rgba(124,58,237,.28),transparent 32%),
+ radial-gradient(circle at 88% 35%,rgba(6,182,212,.18),transparent 30%),
+ radial-gradient(circle at 50% 90%,rgba(217,70,239,.15),transparent 35%),
+ linear-gradient(135deg,#17152f,#201b43,#172b49);
+}
+body::after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ opacity:.13;
+ background-image:radial-gradient(rgba(255,255,255,.5) .7px,transparent .7px);
+ background-size:25px 25px;
+ pointer-events:none;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1120px,90%);margin:auto}
+section{padding:90px 0;scroll-margin-top:75px}
+.section-title{text-align:center;margin-bottom:48px}
+.section-title span{color:var(--cyan);font-size:13px;letter-spacing:3px;font-weight:800;text-transform:uppercase}
+.section-title h2{font-size:clamp(30px,5vw,43px);margin-top:8px}
+.section-title p{color:var(--muted);margin-top:8px}
 
 /* NAVBAR */
 header{
- position:sticky;top:0;z-index:100;
- background:rgba(28,23,61,.88);
+ position:fixed;top:0;left:0;width:100%;z-index:1000;
+ background:rgba(23,21,47,.82);
+ backdrop-filter:blur(18px);
  border-bottom:1px solid var(--border);
- backdrop-filter:blur(20px);
- box-shadow:0 5px 25px rgba(10,6,35,.15);
 }
-nav{
- min-height:72px;display:flex;align-items:center;
- justify-content:space-between;gap:20px;padding:12px 0;
+.navbar{
+ width:min(1120px,90%);margin:auto;height:72px;
+ display:flex;align-items:center;justify-content:space-between;
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:1px;white-space:nowrap}
-.logo span{color:var(--cyan);text-shadow:0 0 15px #55e1e9}
-.nav-links{display:flex;align-items:center;justify-content:flex-end;gap:12px 22px;flex-wrap:wrap}
-.nav-links a{
- color:#d0cae8;font-size:13px;font-weight:600;
- position:relative;transition:.3s;white-space:nowrap;
-}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{font-size:13px;color:var(--muted);font-weight:600;transition:.3s}
 .nav-links a:hover,.nav-links a.active{color:var(--cyan)}
-.nav-links a::after{
- content:"";position:absolute;bottom:-7px;left:0;
- width:0;height:2px;
- background:linear-gradient(90deg,var(--violet),var(--cyan));
- transition:.3s;border-radius:5px;
-}
-.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:24px;cursor:pointer}
 
-/* HEADINGS */
-section{padding:76px 0;scroll-margin-top:80px}
-.section-label{
- color:var(--cyan);font-size:11px;font-weight:800;
- letter-spacing:3px;margin-bottom:10px;
- text-shadow:0 0 14px #55e1e944;
+/* 3D CARD SYSTEM */
+.tilt-card{
+ --rx:0deg;--ry:0deg;
+ position:relative;
+ transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+ transform-style:preserve-3d;
+ transition:transform .25s ease,box-shadow .3s,border-color .3s,background .3s;
+ border:1px solid var(--border);
+ background:linear-gradient(145deg,rgba(47,42,87,.95),rgba(29,26,59,.96));
+ box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.08);
 }
-h1{font-size:clamp(39px,5.5vw,68px);line-height:1.12;margin:14px 0 20px;letter-spacing:-1.6px}
-h2{font-size:clamp(26px,3.5vw,36px);line-height:1.3;margin:8px 0 16px}
-h3{margin-bottom:9px;line-height:1.4}
-p{color:var(--muted);overflow-wrap:anywhere}
-.section-intro{max-width:760px;margin-bottom:22px;font-size:14px}
+.tilt-card::before{
+ content:"";
+ position:absolute;inset:0;border-radius:inherit;
+ background:linear-gradient(120deg,rgba(167,139,250,.12),transparent 40%,rgba(103,232,249,.09));
+ opacity:0;transition:.3s;pointer-events:none;
+}
+.tilt-card:hover::before{opacity:1}
+.tilt-card:hover{
+ transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-10px) scale(1.025);
+ border-color:rgba(103,232,249,.55);
+ box-shadow:0 25px 55px rgba(0,0,0,.38),0 0 25px rgba(103,232,249,.13);
+}
+.tilt-card:active{
+ transform:perspective(1000px) scale(.97);
+}
+.tilt-card>*{transform:translateZ(22px);position:relative}
+.clickable{cursor:pointer}
 
 /* HERO */
-.hero{min-height:76vh;display:flex;align-items:center;padding:65px 0}
-.hero-grid{
- display:grid;grid-template-columns:1.55fr 1fr;
- align-items:center;gap:55px;
+#home{min-height:100vh;padding-top:120px;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.tag{
+ display:inline-flex;gap:9px;align-items:center;
+ border:1px solid rgba(103,232,249,.3);
+ background:rgba(103,232,249,.08);
+ color:var(--cyan);padding:8px 15px;border-radius:30px;
+ font-size:12px;font-weight:700;margin-bottom:22px;
 }
-.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:3px;font-weight:bold}
-.hero h1 .accent{
- background:linear-gradient(100deg,#c4a7ff,#6edaff,#f0a4f6);
+.tag i{font-size:9px}
+.hero-text h1{font-size:clamp(42px,6vw,67px);line-height:1.08;letter-spacing:-3px;font-weight:900}
+.gradient-text{
+ background:linear-gradient(90deg,var(--purple),var(--cyan),var(--pink));
  -webkit-background-clip:text;background-clip:text;color:transparent;
- filter:drop-shadow(0 0 15px #a78bfa33);
 }
-.hero h2{color:#e3d9ff}
-.hero p{max-width:620px;font-size:16px;line-height:1.9}
-
-/* BUTTONS */
-.buttons,.contact-links,.project-links{display:flex;flex-wrap:wrap;gap:11px;margin-top:23px}
+.hero-text h3{font-size:21px;margin:17px 0;color:#ddd8f7}
+.hero-text p{color:var(--muted);max-width:580px;font-size:15px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
 .btn{
- display:inline-flex;justify-content:center;align-items:center;text-align:center;
- border:1px solid rgba(206,190,255,.38);border-radius:11px;
- padding:11px 18px;font-size:12px;font-weight:700;color:#eee7ff;
- background:linear-gradient(145deg,rgba(150,113,255,.23),rgba(85,225,233,.09));
- cursor:pointer;transition:.3s;max-width:100%;
- box-shadow:0 6px 15px rgba(10,6,35,.16);
+ display:inline-flex;align-items:center;gap:9px;
+ padding:13px 22px;border-radius:12px;font-size:13px;font-weight:800;
+ transition:.3s;cursor:pointer;
 }
-.btn.primary{
- color:white;border:1px solid rgba(255,255,255,.2);
- background:linear-gradient(120deg,#8759ed,#6559db,#299dbb);
- box-shadow:0 9px 25px #6f4ee14d,inset 0 1px #ffffff40;
-}
-.btn:hover{transform:translateY(-4px) scale(1.02);border-color:var(--cyan);box-shadow:0 13px 28px #55e1e92e}
+.btn-primary{background:linear-gradient(100deg,#8b5cf6,#06b6d4);color:white;box-shadow:0 8px 24px #7c3aed44}
+.btn-outline{border:1px solid var(--border);color:white;background:#ffffff08}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px #8b5cf644}
+.hero-social{display:flex;gap:17px;margin-top:28px}
+.hero-social a{color:var(--muted);font-size:19px;transition:.3s}
+.hero-social a:hover{color:var(--cyan);transform:translateY(-4px)}
 
-/* 3D PROFILE */
+/* PROFILE PHOTO CARD */
+.profile-wrap{display:flex;justify-content:center;perspective:1200px}
 .profile-card{
- padding:32px 24px;
- background:linear-gradient(145deg,rgba(91,69,150,.82),rgba(38,40,88,.94));
- border:1px solid rgba(206,190,255,.4);
- border-radius:24px;text-align:center;
- box-shadow:0 25px 55px #0a062f55,inset 0 1px #ffffff25,0 0 30px #9671ff20;
- animation:floatCard 5s ease-in-out infinite;
- transition:.4s;position:relative;overflow:hidden;
- transform-style:preserve-3d;
+ width:min(350px,100%);padding:17px;border-radius:28px;
+ text-align:center;overflow:hidden;
 }
-.profile-card::before{
- content:"";position:absolute;inset:-50%;
- background:linear-gradient(115deg,transparent 40%,#ffffff18 50%,transparent 60%);
- transform:translateX(-70%) rotate(15deg);
- animation:shine 7s infinite;
- pointer-events:none;
+.profile-card .photo-frame{
+ width:100%;height:330px;border-radius:20px;overflow:hidden;
+ background:linear-gradient(135deg,#8b5cf6,#06b6d4,#ec4899);
+ padding:5px;margin-bottom:20px;
 }
-.profile-card:hover{
- transform:perspective(900px) rotateY(-7deg) rotateX(5deg) translateY(-8px);
- border-color:var(--cyan);
- box-shadow:0 35px 65px #0a062f66,0 0 35px #55e1e933;
-}
-.avatar{
- width:145px;height:145px;display:block;margin:0 auto 17px;
- border-radius:50%;object-fit:cover;border:3px solid #c5a9ff;
- box-shadow:0 0 0 8px #a78bfa26,0 0 30px #9671ff66;
- transform:translateZ(30px);
-}
-.profile-card h2{margin:7px 0;color:#fff}
-.profile-card p{font-size:12px;margin:6px 0;color:#e0d9f5}
-@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes shine{0%,65%{transform:translateX(-80%) rotate(15deg)}100%{transform:translateX(80%) rotate(15deg)}}
+.profile-card img{width:100%;height:100%;object-fit:cover;border-radius:17px;display:block}
+.profile-card h2{font-size:25px}
+.profile-card .role{color:var(--cyan);font-size:13px;font-weight:700;margin:5px 0 15px}
+.profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.profile-stat{padding:12px 7px;border-radius:12px;background:#ffffff09;border:1px solid var(--border)}
+.profile-stat strong{display:block;font-size:18px;color:var(--cyan)}
+.profile-stat small{color:var(--muted);font-size:11px}
 
-/* 3D PROJECT CARDS */
-.cards{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:22px;margin-top:27px;perspective:1200px;
-}
-.card{
- padding:27px;min-height:260px;display:flex;flex-direction:column;
- background:linear-gradient(145deg,rgba(77,62,132,.78),rgba(39,42,91,.94));
- border:1px solid rgba(206,190,255,.3);border-radius:21px;
- box-shadow:0 16px 32px #0a062f40,inset 0 1px #ffffff20;
- transition:transform .4s,border-color .4s,box-shadow .4s;
- transform-style:preserve-3d;position:relative;overflow:hidden;
-}
-.card::before{
- content:"";position:absolute;top:0;left:0;width:100%;height:4px;
- background:linear-gradient(90deg,#a78bfa,#55e1e9,#ee9cf6);
-}
-.card::after{
- content:"";position:absolute;width:140px;height:140px;border-radius:50%;
- background:#a78bfa16;filter:blur(28px);right:-50px;bottom:-50px;
- pointer-events:none;
-}
-.card:hover{
- transform:perspective(900px) rotateX(5deg) rotateY(-5deg) translateY(-10px);
- border-color:#55e1e9aa;
- box-shadow:0 28px 50px #0a062f66,0 0 28px #9671ff2e;
-}
-.card h3{font-size:19px;color:#fff;transform:translateZ(15px)}
-.card p{font-size:13px;line-height:1.8;color:#d0cbe4;transform:translateZ(10px)}
-.tag{display:inline-block;color:var(--cyan);font-size:10px;letter-spacing:1.4px;margin-bottom:11px;font-weight:800}
-.project-links{margin-top:auto;padding-top:20px;transform:translateZ(15px)}
-.project-links a{color:#c9b5ff;font-size:12px;transition:.25s}
-.project-links a:hover{color:var(--cyan)}
-
-/* TOOLS WITH IMAGE URLS */
-.tool-grid{
- display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
- gap:16px;margin-top:26px;perspective:1000px;
-}
-.tool-item{
- min-height:125px;padding:17px 10px;
- display:flex;flex-direction:column;align-items:center;
- justify-content:center;gap:10px;text-align:center;
- background:linear-gradient(145deg,rgba(85,68,145,.78),rgba(38,43,91,.94));
- border:1px solid rgba(206,190,255,.3);border-radius:17px;
- transition:.35s;
- box-shadow:0 10px 22px #0a062f35,inset 0 1px #ffffff1c;
- transform-style:preserve-3d;
-}
-.tool-item:hover{
- transform:perspective(700px) rotateX(8deg) rotateY(-7deg) translateY(-8px) scale(1.04);
- border-color:var(--cyan);
- box-shadow:0 20px 32px #0a062f55,0 0 22px #55e1e92b;
-}
-.tool-item img{
- width:43px;height:43px;object-fit:contain;
- filter:drop-shadow(0 5px 6px #08051e55);
- transition:.35s;transform:translateZ(22px);
-}
-.tool-item:hover img{transform:translateZ(35px) scale(1.15)}
-.tool-item span{font-size:12px;font-weight:700;color:#fff;transform:translateZ(12px)}
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.about-box{padding:30px;border-radius:20px}
+.about-box h3{font-size:21px;margin-bottom:13px}
+.about-box p{color:var(--muted);font-size:14px}
+.info-list{display:grid;gap:13px;margin-top:18px}
+.info-row{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--border);padding-bottom:10px;font-size:13px}
+.info-row span:first-child{color:var(--muted)}
+.info-row span:last-child{font-weight:700;text-align:right}
 
 /* SKILLS */
-.skills{display:flex;flex-wrap:wrap;gap:11px;margin-top:23px}
-.skill{
- padding:10px 16px;
- background:linear-gradient(120deg,#9671ff40,#55e1e91a);
- border:1px solid rgba(206,190,255,.3);
- border-radius:11px;font-size:13px;transition:.3s;
- box-shadow:0 6px 15px #0a062f22;color:#eee8ff;
+.skills-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:17px}
+.skill-card{
+ border-radius:18px;padding:23px 12px;text-align:center;
+ min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
 }
-.skill:hover{transform:translateY(-4px) scale(1.04);color:var(--cyan);border-color:var(--cyan);box-shadow:0 10px 22px #55e1e91f}
+.skill-card img{width:43px;height:43px;object-fit:contain;filter:drop-shadow(0 5px 7px #0005)}
+.skill-card i{font-size:39px}
+.skill-card h3{font-size:13px}
+.skill-card:hover img,.skill-card:hover i{transform:translateZ(35px) scale(1.15)}
+.skill-card img,.skill-card i{transition:.3s}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.project-card{padding:27px;border-radius:20px;min-height:230px;display:flex;flex-direction:column}
+.project-icon{
+ width:48px;height:48px;display:grid;place-items:center;
+ border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+ font-size:21px;margin-bottom:17px;
+ box-shadow:0 8px 20px #8b5cf644;
+}
+.project-card h3{font-size:19px;margin-bottom:8px}
+.project-card p{font-size:13px;color:var(--muted);margin-bottom:18px}
+.project-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.project-tags span{font-size:10px;padding:5px 9px;border-radius:20px;background:#ffffff10;color:var(--cyan);border:1px solid var(--border)}
+.project-link{display:inline-flex;align-items:center;gap:7px;margin-top:17px;color:var(--cyan);font-size:12px;font-weight:800}
+.project-link:hover{color:var(--pink)}
 
 /* EDUCATION */
-.timeline{
- border-left:2px solid #a78bfa;padding:5px 0 9px 24px;
- margin:24px 0;position:relative;transition:.3s;
-}
-.timeline::before{
- content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;
- border-radius:50%;background:var(--cyan);box-shadow:0 0 16px #55e1e9a6;
-}
-.timeline:hover{transform:translateX(5px)}
-.timeline h3{color:#f4edff}
-.timeline p{font-size:13px;margin:5px 0}
-.percentage{
- display:inline-block;margin-top:8px;padding:5px 11px;
- border:1px solid #55e1e966;border-radius:8px;
- color:var(--cyan);font-size:12px;font-weight:bold;background:#55e1e915;
-}
-
-/* RESUME + CONTACT BOX */
-.contact-box{
- background:linear-gradient(145deg,rgba(77,62,132,.78),rgba(39,42,91,.94));
- border:1px solid rgba(206,190,255,.3);border-radius:19px;
- box-shadow:0 18px 40px #0a062f44,inset 0 1px #ffffff1c;
-}
-.resume-box{padding:30px}
-.resume-box .btn{margin-top:16px}
+.timeline{max-width:750px;margin:auto;display:grid;gap:20px}
+.timeline-card{padding:25px;border-radius:18px;position:relative}
+.timeline-card h3{font-size:18px}
+.timeline-card .date{font-size:12px;color:var(--cyan);font-weight:700}
+.timeline-card p{font-size:13px;color:var(--muted);margin-top:8px}
 
 /* CONTACT */
-#contact{padding:48px 0 52px}
-#contact .section-intro{font-size:13px;margin-bottom:17px;max-width:760px}
-#contact .contact-box{width:100%;max-width:none;padding:23px 26px;margin:0}
-#contact form{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px 18px;margin-top:0;
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.contact-card{
+ display:flex;align-items:center;gap:17px;
+ padding:19px;border-radius:17px;min-height:90px;
 }
-#contact .form-group{display:flex;flex-direction:column;gap:6px}
-#contact .form-group.message-group{grid-column:1/-1}
-#contact label{color:#f0eaff;font-size:12px;font-weight:700}
-#contact input,#contact textarea{
- width:100%;min-width:0;padding:10px 13px;
- border-radius:9px;border:1px solid rgba(206,190,255,.3);
- background:rgba(23,19,53,.82);color:var(--text);
- font-size:13px;line-height:1.5;transition:.25s;
+.contact-icon{
+ flex-shrink:0;width:48px;height:48px;border-radius:14px;
+ display:grid;place-items:center;font-size:21px;
+ background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+ box-shadow:0 8px 20px #0003;
 }
-#contact input::placeholder,#contact textarea::placeholder{color:#aaa1c7}
-#contact input:focus,#contact textarea:focus{
- outline:none;border-color:var(--cyan);
- box-shadow:0 0 0 3px #55e1e91a,0 0 15px #55e1e914;
+.contact-card h3{font-size:14px}
+.contact-card p{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.contact-card:hover .contact-icon{transform:translateZ(40px) scale(1.12);transition:.3s}
+.contact-form{margin-top:28px;padding:27px;border-radius:20px}
+.contact-form h3{margin-bottom:17px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.contact-form input,.contact-form textarea{
+ width:100%;padding:13px 15px;border:1px solid var(--border);
+ background:#ffffff09;color:white;border-radius:10px;outline:none;font:inherit;font-size:13px;
 }
-#contact textarea{resize:vertical;min-height:72px;max-height:130px}
-#contact button{justify-self:start;align-self:end;padding:11px 22px;font-size:12px;grid-column:1/-1}
-#contact .note{font-size:10px;margin-top:9px}
-#contact .contact-links{
- display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;
- padding-top:13px;border-top:1px solid var(--border);
-}
-#contact .contact-links .btn{padding:9px 15px;font-size:11px}
-
-/* REVEAL ANIMATION */
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
-.reveal.show{opacity:1;transform:translateY(0)}
-.skill{opacity:0;transform:translateY(12px)}
-.skill.show{opacity:1;transform:translateY(0)}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--cyan)}
+.contact-form textarea{grid-column:1/-1;min-height:120px;resize:vertical}
+.contact-form button{border:0;margin-top:14px}
+::placeholder{color:#aaa5c7}
 
 /* FOOTER */
-footer{
- border-top:1px solid var(--border);padding:22px 0;text-align:center;
- color:#c0bbd9;font-size:12px;background:rgba(34,28,73,.65);
-}
+footer{padding:25px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:12px}
+footer span{color:var(--cyan)}
 
-/* BACK TO TOP */
-#backToTop{
- position:fixed;right:20px;bottom:20px;width:45px;height:45px;
- border:1px solid #55e1e9aa;border-radius:50%;
- background:linear-gradient(145deg,#594b99,#292b65);
- color:var(--cyan);font-size:21px;cursor:pointer;
- opacity:0;visibility:hidden;transform:translateY(10px);
- transition:.3s;z-index:99;box-shadow:0 8px 22px #0a062f55;
+/* SCROLL */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));z-index:2000}
+#topBtn{
+ position:fixed;bottom:25px;right:25px;width:44px;height:44px;border:0;
+ border-radius:13px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+ color:white;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:900;
 }
-#backToTop.visible{opacity:1;visibility:visible;transform:translateY(0)}
-#backToTop:hover{background:linear-gradient(135deg,#9671ff,#299dbb);color:white;transform:translateY(-4px)}
-
-/* TABLET */
-@media(max-width:900px){
- nav{flex-direction:column;justify-content:center;gap:12px;padding:13px 0}
- .nav-links{justify-content:center;gap:10px 17px}
- .hero{min-height:auto;padding:50px 0}
- .hero-grid{grid-template-columns:1fr;gap:30px;max-width:680px;margin:auto}
- .hero-content{text-align:center}
- .hero p{margin:auto}
- .buttons{justify-content:center}
- .profile-card{max-width:370px;width:100%;margin:auto;animation:none}
- .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-
-/* MOBILE */
-@media(max-width:600px){
- .container{width:91%}
- html{scroll-padding-top:125px}
- nav{gap:10px;padding:11px 0}
- .logo{font-size:23px}
- .nav-links{gap:9px 13px}
- .nav-links a{font-size:11px}
- section{padding:49px 0}
- .hero{padding:42px 0}
- .hero-grid{gap:25px}
- .hero p{font-size:14px}
- .profile-card{padding:25px 18px}
- .avatar{width:125px;height:125px}
- .cards{grid-template-columns:1fr;gap:17px}
- .card{padding:21px;min-height:230px}
- .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .tool-item{min-height:105px}
- #contact{padding:35px 0}
- #contact .contact-box{padding:17px}
- #contact form{grid-template-columns:1fr;gap:11px}
- #contact .form-group.message-group{grid-column:auto}
- #contact button{grid-column:auto}
- #contact .contact-links{gap:8px}
- #contact .contact-links .btn{flex:1}
- .resume-box{padding:22px}
-}
+#topBtn.show{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
- .reveal,.skill{opacity:1;transform:none}
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+ .nav-links{gap:14px}
+ .nav-links a{font-size:11px}
+ .hero-grid{gap:30px}
+ .skills-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:650px){
+ section{padding:70px 0}
+ .navbar{height:65px}
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;position:absolute;top:65px;left:0;width:100%;
+  padding:20px;background:#211e42;flex-direction:column;align-items:center;
+  border-bottom:1px solid var(--border);
+ }
+ .nav-links.open{display:flex}
+ .nav-links a{font-size:14px}
+ #home{padding-top:105px}
+ .hero-grid{grid-template-columns:1fr;text-align:center}
+ .hero-text h1{font-size:45px;letter-spacing:-2px}
+ .hero-text p{margin:auto}
+ .hero-buttons,.hero-social{justify-content:center}
+ .profile-wrap{margin-top:10px}
+ .profile-card{max-width:330px}
+ .profile-card .photo-frame{height:290px}
+ .about-grid,.projects-grid,.contact-grid{grid-template-columns:1fr}
+ .skills-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .skill-card{min-height:130px}
+ .form-grid{grid-template-columns:1fr}
+ .contact-form textarea{grid-column:auto}
+ .section-title{margin-bottom:32px}
+}
+@media(max-width:380px){
+ .hero-text h1{font-size:38px}
+ .skills-grid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
 
 <body>
-<div class="scroll-progress" id="scrollProgress"></div>
+<div id="progress"></div>
 
 <header>
- <nav class="container">
-  <a href="#home" class="logo">AMZAD<span>.</span></a>
-  <div class="nav-links">
-   <a href="#home">Home</a>
+ <nav class="navbar">
+  <a class="logo" href="#home">AMZAD<span>.</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+  <div class="nav-links" id="navLinks">
+   <a href="#home" class="active">Home</a>
    <a href="#about">About</a>
    <a href="#skills">Skills</a>
    <a href="#projects">Projects</a>
    <a href="#education">Education</a>
-   <a href="#resume">Resume</a>
    <a href="#contact">Contact</a>
   </div>
  </nav>
 </header>
 
 <main>
-
-<!-- HOME -->
-<section class="hero" id="home">
+<section id="home">
  <div class="container hero-grid">
-  <div class="hero-content">
-   <div class="eyebrow">WELCOME TO MY PORTFOLIO</div>
-   <h1>Hi, I'm <span class="accent">Amzad Ali</span></h1>
-   <h2>Aspiring Data Analyst</h2>
+  <div class="hero-text reveal">
+   <div class="tag"><i class="fa-solid fa-circle"></i> AVAILABLE FOR OPPORTUNITIES</div>
+   <h1>Hi, I'm <span class="gradient-text">Amzad Ali</span></h1>
+   <h3>Aspiring Data Analyst</h3>
    <p>
-    I am a Computer Science Engineering student passionate about
-    data analytics, visualization, and turning data into meaningful
-    insights that support better decisions.
+    I am a Computer Science Engineering student passionate about transforming data into meaningful insights.
+    I work with Python, SQL, Excel and Power BI to explore data and build useful dashboards.
    </p>
-   <div class="buttons">
-    <a class="btn primary" href="#projects">Explore My Projects</a>
-    <a class="btn" href="#contact">Send Me a Message</a>
+   <div class="hero-buttons">
+    <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-briefcase"></i> Explore Projects</a>
+    <a href="Amzad-Ali-Resume.pdf" class="btn btn-outline" target="_blank"><i class="fa-solid fa-download"></i> Download CV</a>
+   </div>
+   <div class="hero-social">
+    <a href="https://github.com/amzad-ali77" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    <a href="https://www.linkedin.com/in/amzad-ali-9003b8329/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+    <a href="mailto:amzadraza776@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+    <a href="https://www.instagram.com/amzad__ali07/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
    </div>
   </div>
 
-  <div class="profile-card">
-   <img src="amzadali.png" alt="Amzad Ali" class="avatar">
-   <h2>Amzad Ali</h2>
-   <p>Data Analytics | Python | SQL | Power BI</p>
-   <p>Lucknow, Uttar Pradesh, India</p>
-   <p>Open to entry-level opportunities</p>
+  <div class="profile-wrap reveal">
+   <div class="profile-card tilt-card clickable" data-click="#about" tabindex="0" role="link" aria-label="View about me">
+    <div class="photo-frame">
+     <img src="amzadali.png" alt="Amzad Ali profile photo" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=&quot;height:100%;display:grid;place-items:center;font-size:85px;color:white&quot;><i class=&quot;fa-solid fa-user&quot;></i></div>';">
+    </div>
+    <h2>Amzad Ali</h2>
+    <div class="role">Aspiring Data Analyst</div>
+    <div class="profile-stats">
+     <div class="profile-stat"><strong>04+</strong><small>Year B.Tech</small></div>
+     <div class="profile-stat"><strong>06+</strong><small>Core Skills</small></div>
+    </div>
+   </div>
   </div>
  </div>
 </section>
 
-<!-- ABOUT -->
 <section id="about">
- <div class="container reveal">
-  <div class="section-label">ABOUT ME</div>
-  <h2>A Little About My Journey</h2>
-  <div class="section-intro">
-   <p>
-    I am currently pursuing my B.Tech in Computer Science Engineering
-    from Dr. A.P.J. Abdul Kalam Technical University, Lucknow, and I
-    am in my fourth year.
-   </p>
-   <p>
-    I enjoy working with data, exploring patterns, building dashboards,
-    and communicating findings clearly. I am developing my practical
-    skills through hands-on analytics projects and continuous learning.
-    My long-term goal is to grow into a Data Scientist.
-   </p>
+ <div class="container">
+  <div class="section-title reveal">
+   <span>GET TO KNOW ME</span>
+   <h2>About <span class="gradient-text">Me</span></h2>
+   <p>A little introduction about my journey and background.</p>
+  </div>
+  <div class="about-grid">
+   <div class="about-box tilt-card reveal clickable" data-click="#education" tabindex="0">
+    <h3><i class="fa-solid fa-user-graduate gradient-text"></i> Who I Am</h3>
+    <p>
+     I am currently pursuing my B.Tech in Computer Science Engineering from Dr. A.P.J. Abdul Kalam Technical University, Lucknow, and I am in my fourth year.
+     I enjoy working with data, learning new technologies and solving practical problems.
+     My career goal is to become a Data Analyst and grow into a Data Scientist.
+    </p>
+   </div>
+   <div class="about-box tilt-card reveal clickable" data-click="#education" tabindex="0">
+    <h3><i class="fa-solid fa-address-card gradient-text"></i> Personal Details</h3>
+    <div class="info-list">
+     <div class="info-row"><span>Name</span><span>Amzad Ali</span></div>
+     <div class="info-row"><span>Location</span><span>Lucknow, Uttar Pradesh</span></div>
+     <div class="info-row"><span>Degree</span><span>B.Tech CSE</span></div>
+     <div class="info-row"><span>University</span><span>AKTU, Lucknow</span></div>
+     <div class="info-row"><span>Career Goal</span><span>Data Scientist</span></div>
+    </div>
+   </div>
   </div>
  </div>
 </section>
 
-<!-- SKILLS AND TOOLS -->
 <section id="skills">
- <div class="container reveal">
-  <div class="section-label">MY TOOLKIT</div>
-  <h2>Skills & Technologies</h2>
-  <p>Tools I practise for data analysis and visualization.</p>
-
-  <div class="tool-grid">
-
-   <div class="tool-item">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
-    <span>Python</span>
-   </div>
-
-   <div class="tool-item">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
-    <span>SQL / MySQL</span>
-   </div>
-
-   <div class="tool-item">
-    <img src="https://cdn.simpleicons.org/microsoftexcel/217346" alt="Microsoft Excel">
-    <span>Microsoft Excel</span>
-   </div>
-
-   <div class="tool-item">
-    <img src="https://cdn.simpleicons.org/powerbi/F2C811" alt="Power BI">
-    <span>Power BI</span>
-   </div>
-
-   <div class="tool-item">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas">
-    <span>Pandas</span>
-   </div>
-
-   <div class="tool-item">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy">
-    <span>NumPy</span>
-   </div>
-
-   <div class="tool-item">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matplotlib/matplotlib-original.svg" alt="Matplotlib">
-    <span>Matplotlib</span>
-   </div>
-
-   <div class="tool-item">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" alt="Jupyter">
-    <span>Jupyter Notebook</span>
-   </div>
-
-   <div class="tool-item">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
-    <span>Git</span>
-   </div>
-
-   <div class="tool-item">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub">
-    <span>GitHub</span>
-   </div>
-
+ <div class="container">
+  <div class="section-title reveal">
+   <span>MY EXPERTISE</span>
+   <h2>Tools & <span class="gradient-text">Technologies</span></h2>
+   <p>Technologies I use for data analysis and development.</p>
   </div>
-
-  <div class="skills">
-   <span class="skill">Exploratory Data Analysis</span>
-   <span class="skill">Data Visualization</span>
-   <span class="skill">Data Cleaning</span>
+  <div class="skills-grid">
+   <div class="skill-card tilt-card clickable" data-click="https://www.python.org/" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"><h3>Python</h3></div>
+   <div class="skill-card tilt-card clickable" data-click="https://www.mysql.com/" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"><h3>MySQL</h3></div>
+   <div class="skill-card tilt-card clickable" data-click="https://www.microsoft.com/en-in/microsoft-365/excel" tabindex="0"><i class="fa-solid fa-file-excel" style="color:#21c77a"></i><h3>MS Excel</h3></div>
+   <div class="skill-card tilt-card clickable" data-click="https://powerbi.microsoft.com/" tabindex="0"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" alt="Power BI"><h3>Power BI</h3></div>
+   <div class="skill-card tilt-card clickable" data-click="https://pandas.pydata.org/" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas"><h3>Pandas</h3></div>
+   <div class="skill-card tilt-card clickable" data-click="https://numpy.org/" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy"><h3>NumPy</h3></div>
+   <div class="skill-card tilt-card clickable" data-click="https://matplotlib.org/" tabindex="0"><img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Matplotlib_icon.svg" alt="Matplotlib"><h3>Matplotlib</h3></div>
+   <div class="skill-card tilt-card clickable" data-click="https://jupyter.org/" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" alt="Jupyter"><h3>Jupyter</h3></div>
+   <div class="skill-card tilt-card clickable" data-click="https://git-scm.com/" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"><h3>Git</h3></div>
+   <div class="skill-card tilt-card clickable" data-click="https://github.com/amzad-ali77" tabindex="0"><i class="fa-brands fa-github"></i><h3>GitHub</h3></div>
   </div>
  </div>
 </section>
 
-<!-- PROJECTS -->
 <section id="projects">
- <div class="container reveal">
-  <div class="section-label">MY WORK</div>
-  <h2>Featured Projects</h2>
-  <p class="section-intro">
-   Practical projects where I explore datasets, identify trends,
-   and present findings through analysis and dashboards.
-  </p>
-
-  <div class="cards">
-
-   <article class="card">
-    <span class="tag">POWER BI · HR ANALYTICS</span>
+ <div class="container">
+  <div class="section-title reveal">
+   <span>MY WORK</span>
+   <h2>Featured <span class="gradient-text">Projects</span></h2>
+   <p>Some of my data analytics and development projects.</p>
+  </div>
+  <div class="projects-grid">
+   <article class="project-card tilt-card clickable reveal" data-click="https://github.com/amzad-ali77" tabindex="0">
+    <div class="project-icon"><i class="fa-solid fa-chart-line"></i></div>
     <h3>HR Analytics Dashboard</h3>
-    <p>
-     An interactive dashboard exploring employee headcount,
-     attrition rate, active employees, and workforce trends.
-    </p>
-    <div class="project-links">
-     <a href="https://github.com/amzad-ali77" target="_blank" rel="noopener">GitHub Profile ↗</a>
-    </div>
+    <p>Interactive HR dashboard to analyze employee attrition, workforce distribution, salary and other key HR metrics using Power BI.</p>
+    <div class="project-tags"><span>Power BI</span><span>Excel</span><span>Data Visualization</span></div>
+    <a class="project-link" href="https://github.com/amzad-ali77" target="_blank">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
    </article>
 
-   <article class="card">
-    <span class="tag">POWER BI · SALES</span>
-    <h3>Superstore Sales Dashboard</h3>
-    <p>
-     Sales performance analysis across products, regions,
-     categories, profit, and shipping methods.
-    </p>
-    <div class="project-links">
-     <a href="https://github.com/amzad-ali77" target="_blank" rel="noopener">GitHub Profile ↗</a>
-    </div>
-   </article>
-
-   <article class="card">
-    <span class="tag">PYTHON · EDA</span>
+   <article class="project-card tilt-card clickable reveal" data-click="https://github.com/amzad-ali77" tabindex="0">
+    <div class="project-icon"><i class="fa-solid fa-film"></i></div>
     <h3>Netflix Data Analysis</h3>
-    <p>
-     Exploratory data analysis using Python, Pandas, NumPy,
-     and Matplotlib to explore content trends.
-    </p>
-    <div class="project-links">
-     <a href="https://github.com/amzad-ali77" target="_blank" rel="noopener">GitHub Profile ↗</a>
-    </div>
+    <p>Exploratory data analysis of Netflix content to understand movies, TV shows, release years, ratings and content trends.</p>
+    <div class="project-tags"><span>Python</span><span>Pandas</span><span>Matplotlib</span></div>
+    <a class="project-link" href="https://github.com/amzad-ali77" target="_blank">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
    </article>
 
+   <article class="project-card tilt-card clickable reveal" data-click="https://github.com/amzad-ali77" tabindex="0">
+    <div class="project-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+    <h3>E-Commerce Sales Analysis</h3>
+    <p>Analysis of sales performance, customer behavior, product categories and business trends to support data-driven decisions.</p>
+    <div class="project-tags"><span>SQL</span><span>Excel</span><span>Power BI</span></div>
+    <a class="project-link" href="https://github.com/amzad-ali77" target="_blank">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+   </article>
+
+   <article class="project-card tilt-card clickable reveal" data-click="https://github.com/amzad-ali77" tabindex="0">
+    <div class="project-icon"><i class="fa-solid fa-house"></i></div>
+    <h3>House Price Prediction</h3>
+    <p>Machine learning project exploring housing data and building a model to estimate house prices from relevant features.</p>
+    <div class="project-tags"><span>Python</span><span>Pandas</span><span>Machine Learning</span></div>
+    <a class="project-link" href="https://github.com/amzad-ali77" target="_blank">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+   </article>
   </div>
  </div>
 </section>
 
-<!-- EDUCATION -->
 <section id="education">
- <div class="container reveal">
-  <div class="section-label">EDUCATION</div>
-  <h2>My Education</h2>
-
-  <div class="timeline">
-   <h3>B.Tech — Computer Science Engineering</h3>
-   <p>Dr. A.P.J. Abdul Kalam Technical University, Lucknow</p>
-   <p>Currently pursuing · Fourth year</p>
+ <div class="container">
+  <div class="section-title reveal">
+   <span>MY JOURNEY</span>
+   <h2>Education & <span class="gradient-text">Background</span></h2>
   </div>
-
   <div class="timeline">
-   <h3>Class XII (12th)</h3>
-   <p>Bihar School Examination Board (BSEB)</p>
-   <span class="percentage">Percentage: 62.8%</span>
-  </div>
-
-  <div class="timeline">
-   <h3>Class X (10th)</h3>
-   <p>Bihar School Examination Board (BSEB)</p>
-   <span class="percentage">Percentage: 70.4%</span>
+   <div class="timeline-card tilt-card clickable reveal" data-click="https://aktu.ac.in/" tabindex="0">
+    <div class="date">CURRENTLY PURSUING</div>
+    <h3>Bachelor of Technology – Computer Science Engineering</h3>
+    <p>Dr. A.P.J. Abdul Kalam Technical University, Lucknow<br>Fourth Year</p>
+   </div>
+   <div class="timeline-card tilt-card reveal">
+    <div class="date">CLASS 12</div>
+    <h3>Intermediate – BSEB</h3>
+    <p>Bihar School Examination Board · 62.8%</p>
+   </div>
+   <div class="timeline-card tilt-card reveal">
+    <div class="date">CLASS 10</div>
+    <h3>High School – BSEB</h3>
+    <p>Bihar School Examination Board · 70.4%</p>
+   </div>
   </div>
  </div>
 </section>
 
-<!-- RESUME -->
-<section id="resume">
- <div class="container reveal">
-  <div class="contact-box resume-box">
-   <div class="section-label">MY RESUME</div>
-   <h2>Want to Know More?</h2>
-   <p>
-    View my resume for more information about my education,
-    skills, projects, and experience.
-   </p>
-   <a class="btn primary"
-    href="/amzad-portfolio/Amzad-Ali-Resume.pdf"
-    target="_blank" rel="noopener">
-    View / Download Resume
+<section id="contact">
+ <div class="container">
+  <div class="section-title reveal">
+   <span>LET'S CONNECT</span>
+   <h2>Contact <span class="gradient-text">Me</span></h2>
+   <p>Have an opportunity or want to discuss a project? Get in touch.</p>
+  </div>
+
+  <div class="contact-grid">
+   <a class="contact-card tilt-card clickable reveal" href="mailto:amzadraza776@gmail.com">
+    <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+    <div><h3>Email</h3><p>amzadraza776@gmail.com</p></div>
+   </a>
+   <a class="contact-card tilt-card clickable reveal" href="https://github.com/amzad-ali77" target="_blank">
+    <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+    <div><h3>GitHub</h3><p>github.com/amzad-ali77</p></div>
+   </a>
+   <a class="contact-card tilt-card clickable reveal" href="https://www.linkedin.com/in/amzad-ali-9003b8329/" target="_blank">
+    <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+    <div><h3>LinkedIn</h3><p>Connect professionally</p></div>
+   </a>
+   <a class="contact-card tilt-card clickable reveal" href="https://www.instagram.com/amzad__ali07/" target="_blank">
+    <div class="contact-icon"><i class="fa-brands fa-instagram"></i></div>
+    <div><h3>Instagram</h3><p>@amzad__ali07</p></div>
    </a>
   </div>
- </div>
-</section>
 
-<!-- CONTACT -->
-<section id="contact">
- <div class="container reveal">
-  <div class="section-label">GET IN TOUCH</div>
-  <h2>Let's Connect</h2>
-  <p class="section-intro">
-   Have a question about my projects, skills, or career opportunities?
-   Feel free to send me a message.
-  </p>
-
-  <div class="contact-box">
-   <form action="https://formspree.io/f/moeenaqz" method="POST">
-
-    <div class="form-group">
-     <label for="name">Your Name</label>
-     <input id="name" name="name" type="text"
-      placeholder="Enter your name" autocomplete="name" required>
-    </div>
-
-    <div class="form-group">
-     <label for="email">Your Email</label>
-     <input id="email" name="email" type="email"
-      placeholder="Enter your email" autocomplete="email" required>
-    </div>
-
-    <div class="form-group">
-     <label for="subject">Subject</label>
-     <input id="subject" name="subject" type="text"
-      placeholder="Enter subject" required>
-    </div>
-
-    <div class="form-group message-group">
-     <label for="message">Your Message</label>
-     <textarea id="message" name="message" rows="3"
-      placeholder="Write your message here..." required></textarea>
-    </div>
-
-    <button class="btn primary" type="submit">Send Message ↗</button>
-   </form>
-
-   <p class="note">Your message will be submitted through Formspree.</p>
-
-   <div class="contact-links">
-    <a class="btn" href="https://github.com/amzad-ali77" target="_blank" rel="noopener">GitHub ↗</a>
-    <a class="btn" href="https://www.linkedin.com/in/amzad-ali-9003b8329/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a class="btn" href="https://www.instagram.com/amzad__ali07/" target="_blank" rel="noopener">Instagram ↗</a>
-    <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=amzadraza776@gmail.com" target="_blank" rel="noopener">Email Me ↗</a>
+  <form class="contact-form tilt-card reveal" action="https://formspree.io/f/moeenaqz" method="POST">
+   <h3>Send Me a Message</h3>
+   <div class="form-grid">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Write your message..." required></textarea>
    </div>
-  </div>
+   <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+  </form>
  </div>
 </section>
-
 </main>
 
 <footer>
  <div class="container">
-  © <span id="year"></span> Amzad Ali · Personal Portfolio
+  <p>© 2026 <span>Amzad Ali</span>. All Rights Reserved.</p>
+  <p>Designed with <span>♥</span> and creativity.</p>
  </div>
 </footer>
 
-<button id="backToTop" aria-label="Back to top">↑</button>
+<button id="topBtn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
 <script>
-// Current year
-document.getElementById("year").textContent = new Date().getFullYear();
+/* MOBILE MENU */
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
 
-// Reveal animation
-const revealElements = document.querySelectorAll(".reveal,.skill");
+menuBtn.addEventListener("click",()=>{
+ navLinks.classList.toggle("open");
+ menuBtn.innerHTML=navLinks.classList.contains("open")
+ ?'<i class="fa-solid fa-xmark"></i>'
+ :'<i class="fa-solid fa-bars"></i>';
+});
 
-if("IntersectionObserver" in window){
- const observer = new IntersectionObserver((entries)=>{
-  entries.forEach((entry)=>{
-   if(entry.isIntersecting){
-    entry.target.classList.add("show");
-    observer.unobserve(entry.target);
-   }
-  });
- },{threshold:0.08,rootMargin:"0px 0px -20px 0px"});
+document.querySelectorAll(".nav-links a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navLinks.classList.remove("open");
+  menuBtn.innerHTML='<i class="fa-solid fa-bars"></i>';
+ });
+});
 
- revealElements.forEach((element)=>observer.observe(element));
-}else{
- revealElements.forEach((element)=>element.classList.add("show"));
-}
+/* 3D TILT FOR TOOLS, PROJECTS, PHOTO AND CONTACT CARDS */
+const cards=document.querySelectorAll(".tilt-card");
 
-// Scroll progress and back to top
-const progress = document.getElementById("scrollProgress");
-const backToTop = document.getElementById("backToTop");
+cards.forEach(card=>{
+ card.addEventListener("mousemove",e=>{
+  if(window.matchMedia("(max-width: 768px)").matches)return;
+  const rect=card.getBoundingClientRect();
+  const x=(e.clientX-rect.left)/rect.width;
+  const y=(e.clientY-rect.top)/rect.height;
+  const rotateY=(x-.5)*13;
+  const rotateX=(.5-y)*13;
+  card.style.setProperty("--rx",rotateX+"deg");
+  card.style.setProperty("--ry",rotateY+"deg");
+ });
+ card.addEventListener("mouseleave",()=>{
+  card.style.setProperty("--rx","0deg");
+  card.style.setProperty("--ry","0deg");
+ });
+});
 
-function updateScroll(){
- const scrollable = document.documentElement.scrollHeight-window.innerHeight;
- const percentage = scrollable>0 ? (window.scrollY/scrollable)*100 : 0;
- progress.style.width = percentage+"%";
- backToTop.classList.toggle("visible",window.scrollY>300);
-}
+/* CLICKABLE CARDS */
+document.querySelectorAll("[data-click]").forEach(card=>{
+ const go=()=>{
+  const destination=card.dataset.click;
+  if(destination.startsWith("#")){
+   document.querySelector(destination)?.scrollIntoView({behavior:"smooth"});
+  }else{
+   window.open(destination,"_blank","noopener,noreferrer");
+  }
+ };
+ card.addEventListener("click",e=>{
+  if(e.target.closest("a"))return;
+  go();
+ });
+ card.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+   e.preventDefault();go();
+  }
+ });
+});
 
-window.addEventListener("scroll",updateScroll,{passive:true});
-updateScroll();
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
 
-backToTop.addEventListener("click",()=>{
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* SCROLL PROGRESS + TOP BUTTON */
+const progress=document.getElementById("progress");
+const topBtn=document.getElementById("topBtn");
+
+window.addEventListener("scroll",()=>{
+ const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+ const percentage=scrollable>0?(window.scrollY/scrollable)*100:0;
+ progress.style.width=percentage+"%";
+ topBtn.classList.toggle("show",window.scrollY>400);
+});
+
+/* BACK TO TOP */
+topBtn.addEventListener("click",()=>{
  window.scrollTo({top:0,behavior:"smooth"});
 });
 
-// Active navigation
-const pageSections = document.querySelectorAll("main section[id]");
-const navLinks = document.querySelectorAll(".nav-links a");
+/* ACTIVE NAV LINK */
+const sections=document.querySelectorAll("main section[id]");
+const navItems=document.querySelectorAll(".nav-links a");
 
-if("IntersectionObserver" in window){
- const sectionObserver = new IntersectionObserver((entries)=>{
-  entries.forEach((entry)=>{
-   if(entry.isIntersecting){
-    navLinks.forEach((link)=>{
-     link.classList.toggle(
-      "active",
-      link.getAttribute("href")==="#"+entry.target.id
-     );
-    });
-   }
-  });
- },{rootMargin:"-30% 0px -60% 0px"});
-
- pageSections.forEach((section)=>sectionObserver.observe(section));
-}
+window.addEventListener("scroll",()=>{
+ let current="";
+ sections.forEach(section=>{
+  if(window.scrollY>=section.offsetTop-150)current=section.id;
+ });
+ navItems.forEach(link=>{
+  link.classList.toggle("active",link.getAttribute("href")==="#"+current);
+ });
+});
 </script>
-
 </body>
 </html>
