@@ -29,33 +29,48 @@
   margin:0;
   padding:0;
   box-sizing:border-box;
+  min-width:0;
 }
 
 html{
   scroll-behavior:smooth;
-  scroll-padding-top:75px;
+  scroll-padding-top:85px;
 }
 
 body{
+  width:100%;
+  min-height:100vh;
   background:
     radial-gradient(ellipse at 10% 5%,rgba(37,99,235,.16),transparent 35%),
     radial-gradient(ellipse at 90% 35%,rgba(139,92,246,.12),transparent 35%),
     var(--bg);
   color:var(--text);
   font-family:Arial,Helvetica,sans-serif;
-  line-height:1.6;
+  line-height:1.65;
   overflow-x:hidden;
+  overflow-wrap:break-word;
+}
+
+img{
+  max-width:100%;
 }
 
 a{
   color:inherit;
   text-decoration:none;
+  overflow-wrap:anywhere;
+}
+
+button,input,textarea{
+  font-family:inherit;
 }
 
 .container{
-  width:min(1080px,91%);
+  width:min(1080px,92%);
   margin:auto;
 }
+
+/* SCROLL PROGRESS */
 
 .scroll-progress{
   position:fixed;
@@ -73,17 +88,18 @@ header{
   position:sticky;
   top:0;
   z-index:100;
-  background:rgba(8,13,28,.94);
+  background:rgba(8,13,28,.96);
   border-bottom:1px solid var(--border);
   backdrop-filter:blur(16px);
 }
 
 nav{
-  min-height:65px;
+  min-height:68px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:18px;
+  gap:20px;
+  padding:10px 0;
 }
 
 .logo{
@@ -91,6 +107,7 @@ nav{
   font-weight:900;
   letter-spacing:1px;
   white-space:nowrap;
+  flex-shrink:0;
 }
 
 .logo span{
@@ -99,7 +116,9 @@ nav{
 
 .nav-links{
   display:flex;
-  gap:19px;
+  align-items:center;
+  justify-content:flex-end;
+  gap:12px 19px;
   flex-wrap:wrap;
 }
 
@@ -108,6 +127,7 @@ nav{
   font-size:13px;
   position:relative;
   transition:.3s;
+  white-space:nowrap;
 }
 
 .nav-links a:hover,
@@ -134,8 +154,8 @@ nav{
 /* SECTIONS */
 
 section{
-  padding:46px 0;
-  scroll-margin-top:75px;
+  padding:55px 0;
+  scroll-margin-top:80px;
 }
 
 .section-label{
@@ -147,29 +167,33 @@ section{
 }
 
 h1{
-  font-size:clamp(38px,6vw,65px);
-  line-height:1.12;
+  font-size:clamp(35px,5.5vw,65px);
+  line-height:1.15;
   margin:12px 0;
+  overflow-wrap:anywhere;
 }
 
 h2{
-  font-size:clamp(25px,4vw,35px);
-  line-height:1.25;
-  margin:8px 0 12px;
+  font-size:clamp(25px,3.5vw,35px);
+  line-height:1.3;
+  margin:8px 0 14px;
+  overflow-wrap:anywhere;
 }
 
 h3{
-  margin-bottom:7px;
+  margin-bottom:8px;
   line-height:1.4;
+  overflow-wrap:anywhere;
 }
 
 p{
   color:var(--muted);
+  overflow-wrap:anywhere;
 }
 
 .section-intro{
-  max-width:700px;
-  margin-bottom:16px;
+  max-width:720px;
+  margin-bottom:20px;
   font-size:14px;
 }
 
@@ -179,14 +203,14 @@ p{
   min-height:68vh;
   display:flex;
   align-items:center;
-  padding:38px 0;
+  padding:45px 0;
 }
 
 .hero-grid{
   display:grid;
   grid-template-columns:1.5fr 1fr;
   align-items:center;
-  gap:40px;
+  gap:45px;
 }
 
 .eyebrow{
@@ -208,28 +232,30 @@ p{
   font-size:15px;
 }
 
-.buttons,
-.contact-links,
-.project-links{
+.buttons,.contact-links,.project-links{
   display:flex;
   flex-wrap:wrap;
-  gap:9px;
-  margin-top:17px;
+  gap:10px;
+  margin-top:20px;
 }
 
 /* BUTTONS */
 
 .btn{
-  display:inline-block;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
   border:1px solid rgba(96,165,250,.55);
   border-radius:8px;
-  padding:10px 16px;
+  padding:11px 16px;
   font-size:12px;
   font-weight:700;
   color:#93c5fd;
   background:rgba(37,99,235,.08);
   cursor:pointer;
   transition:.3s;
+  max-width:100%;
 }
 
 .btn.primary{
@@ -248,7 +274,7 @@ p{
 /* PROFILE */
 
 .profile-card{
-  padding:23px 20px;
+  padding:25px 20px;
   background:linear-gradient(145deg,#15284b,#111a32);
   border:1px solid var(--border);
   border-radius:19px;
@@ -264,8 +290,8 @@ p{
 }
 
 .avatar{
-  width:125px;
-  height:125px;
+  width:130px;
+  height:130px;
   display:block;
   margin:0 auto 12px;
   border-radius:50%;
@@ -280,7 +306,7 @@ p{
 
 .profile-card p{
   font-size:12px;
-  margin:4px 0;
+  margin:5px 0;
 }
 
 @keyframes floatCard{
@@ -292,13 +318,13 @@ p{
 
 .cards{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-  margin-top:19px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  margin-top:22px;
 }
 
 .card,.contact-box{
-  padding:21px;
+  padding:23px;
   background:linear-gradient(145deg,var(--panel2),var(--panel));
   border:1px solid var(--border);
   border-radius:14px;
@@ -314,7 +340,7 @@ p{
 
 .card p{
   font-size:13px;
-  line-height:1.6;
+  line-height:1.7;
 }
 
 .tag{
@@ -322,7 +348,7 @@ p{
   color:var(--cyan);
   font-size:10px;
   letter-spacing:1.2px;
-  margin-bottom:9px;
+  margin-bottom:10px;
   font-weight:bold;
 }
 
@@ -340,12 +366,12 @@ p{
 .skills{
   display:flex;
   flex-wrap:wrap;
-  gap:9px;
-  margin-top:17px;
+  gap:10px;
+  margin-top:20px;
 }
 
 .skill{
-  padding:8px 13px;
+  padding:9px 14px;
   background:linear-gradient(120deg,rgba(37,99,235,.12),rgba(139,92,246,.10));
   border:1px solid var(--border);
   border-radius:8px;
@@ -364,8 +390,8 @@ p{
 
 .timeline{
   border-left:2px solid var(--blue);
-  padding:3px 0 4px 20px;
-  margin:17px 0;
+  padding:3px 0 5px 22px;
+  margin:20px 0;
   position:relative;
   transition:.3s;
 }
@@ -388,13 +414,13 @@ p{
 
 .timeline p{
   font-size:13px;
-  margin:3px 0;
+  margin:4px 0;
 }
 
 .percentage{
   display:inline-block;
-  margin-top:6px;
-  padding:3px 10px;
+  margin-top:7px;
+  padding:4px 11px;
   border:1px solid rgba(34,211,238,.5);
   border-radius:6px;
   color:var(--cyan);
@@ -405,97 +431,111 @@ p{
 /* RESUME */
 
 .resume-box{
-  padding:23px;
+  padding:27px;
 }
 
 .resume-box .btn{
-  margin-top:13px;
+  margin-top:15px;
 }
 
-/* CONTACT - EXTRA COMPACT */
+/* CONTACT SECTION */
 
 #contact{
-  padding:28px 0;
+  padding:55px 0 60px;
 }
 
 #contact .section-intro{
-  font-size:12px;
-  margin-bottom:10px;
+  font-size:14px;
+  margin-bottom:22px;
+  max-width:620px;
 }
 
 #contact .contact-box{
-  max-width:480px;
-  padding:14px 17px;
-  margin:auto;
-  border-radius:12px;
+  width:100%;
+  max-width:650px;
+  padding:25px 28px;
+  margin:0 auto;
+  border-radius:15px;
+  background:linear-gradient(145deg,#152443,#101a32);
 }
 
 #contact form{
   display:grid;
-  gap:5px;
-  margin-top:6px;
+  grid-template-columns:1fr;
+  gap:9px;
+  margin-top:5px;
 }
 
 #contact label{
   color:var(--text);
-  font-size:11px;
+  font-size:13px;
   font-weight:600;
-  margin-top:2px;
+  margin-top:5px;
 }
 
 #contact input,
 #contact textarea{
   width:100%;
-  padding:7px 10px;
-  border-radius:6px;
+  min-width:0;
+  padding:12px 13px;
+  border-radius:8px;
   border:1px solid var(--border);
   background:#0b1327;
   color:var(--text);
-  font:inherit;
-  font-size:12px;
+  font-size:13px;
+  line-height:1.5;
   transition:.3s;
+}
+
+#contact input::placeholder,
+#contact textarea::placeholder{
+  color:#8190ad;
 }
 
 #contact input:focus,
 #contact textarea:focus{
   outline:none;
   border-color:var(--cyan);
-  box-shadow:0 0 0 2px rgba(34,211,238,.1);
+  box-shadow:0 0 0 3px rgba(34,211,238,.1);
 }
 
 #contact textarea{
   resize:vertical;
-  min-height:58px;
-  max-height:100px;
+  min-height:115px;
+  max-height:220px;
 }
 
 #contact button{
   justify-self:start;
-  padding:8px 14px;
-  font-size:11px;
-  margin-top:4px;
+  margin-top:9px;
+  padding:12px 20px;
+  font-size:12px;
 }
 
 #contact .note{
-  font-size:10px;
-  margin-top:6px;
+  font-size:11px;
+  margin-top:12px;
 }
 
 #contact .contact-links{
-  gap:6px;
-  margin-top:10px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:18px;
+  padding-top:15px;
+  border-top:1px solid var(--border);
 }
 
 #contact .contact-links .btn{
-  padding:7px 10px;
-  font-size:10px;
+  padding:9px 14px;
+  font-size:11px;
 }
 
 /* ANIMATIONS */
 
 .reveal{
   opacity:0;
-  transform:translateY(17px);
+  transform:translateY(20px);
   transition:opacity .6s ease,transform .6s ease;
 }
 
@@ -518,25 +558,25 @@ p{
 
 footer{
   border-top:1px solid var(--border);
-  padding:16px 0;
+  padding:19px 0;
   text-align:center;
   color:var(--muted);
-  font-size:11px;
+  font-size:12px;
 }
 
 /* BACK TO TOP */
 
 #backToTop{
   position:fixed;
-  right:17px;
-  bottom:17px;
-  width:39px;
-  height:39px;
+  right:20px;
+  bottom:20px;
+  width:42px;
+  height:42px;
   border:1px solid var(--cyan);
   border-radius:50%;
   background:var(--panel2);
   color:var(--cyan);
-  font-size:20px;
+  font-size:21px;
   cursor:pointer;
   opacity:0;
   visibility:hidden;
@@ -563,24 +603,24 @@ footer{
   nav{
     flex-direction:column;
     justify-content:center;
-    gap:8px;
-    padding:10px 0;
+    gap:12px;
+    padding:12px 0;
   }
 
   .nav-links{
     justify-content:center;
-    gap:8px 15px;
+    gap:10px 17px;
   }
 
   .hero{
     min-height:auto;
-    padding:32px 0;
+    padding:45px 0;
   }
 
   .hero-grid{
     grid-template-columns:1fr;
-    gap:21px;
-    max-width:650px;
+    gap:28px;
+    max-width:680px;
     margin:auto;
   }
 
@@ -597,15 +637,16 @@ footer{
   }
 
   .profile-card{
-    max-width:340px;
+    max-width:370px;
     width:100%;
     margin:auto;
     animation:none;
   }
 
   .cards{
-    grid-template-columns:repeat(2,1fr);
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
+
 }
 
 /* MOBILE */
@@ -616,12 +657,22 @@ footer{
     width:91%;
   }
 
+  html{
+    scroll-padding-top:120px;
+  }
+
+  nav{
+    gap:10px;
+    padding:11px 0;
+  }
+
   .logo{
-    font-size:22px;
+    font-size:23px;
   }
 
   .nav-links{
-    gap:7px 12px;
+    justify-content:center;
+    gap:9px 13px;
   }
 
   .nav-links a{
@@ -629,51 +680,57 @@ footer{
   }
 
   section{
-    padding:34px 0;
+    padding:39px 0;
   }
 
   .hero{
-    padding:27px 0 21px;
+    padding:33px 0 27px;
   }
 
   .hero-grid{
-    gap:18px;
+    gap:22px;
   }
 
   .hero h1{
-    font-size:clamp(34px,9vw,43px);
+    font-size:clamp(32px,9vw,43px);
   }
 
   .hero p{
     font-size:13px;
+    line-height:1.7;
   }
 
   .eyebrow{
     font-size:10px;
+    letter-spacing:2px;
+  }
+
+  .buttons{
+    gap:8px;
   }
 
   .btn{
-    padding:9px 12px;
+    padding:10px 13px;
     font-size:11px;
   }
 
   .profile-card{
-    max-width:310px;
-    padding:17px;
+    max-width:330px;
+    padding:19px;
   }
 
   .avatar{
-    width:100px;
-    height:100px;
+    width:105px;
+    height:105px;
   }
 
   .cards{
     grid-template-columns:1fr;
-    gap:12px;
+    gap:14px;
   }
 
   .card{
-    padding:18px;
+    padding:20px;
   }
 
   .skills{
@@ -682,29 +739,125 @@ footer{
 
   .skill{
     font-size:12px;
-    padding:7px 11px;
+    padding:8px 11px;
   }
 
   .timeline{
-    margin:15px 0;
+    margin:17px 0;
   }
 
+  .section-intro{
+    font-size:13px;
+  }
+
+  .resume-box{
+    padding:20px;
+  }
+
+  /* MOBILE CONTACT */
+
   #contact{
-    padding:24px 0;
+    padding:39px 0 43px;
+  }
+
+  #contact .section-intro{
+    font-size:13px;
+    margin-bottom:18px;
   }
 
   #contact .contact-box{
+    padding:19px 16px;
+    border-radius:12px;
+  }
+
+  #contact form{
+    gap:8px;
+  }
+
+  #contact label{
+    font-size:12px;
+  }
+
+  #contact input,
+  #contact textarea{
+    padding:11px;
+    font-size:13px;
+  }
+
+  #contact textarea{
+    min-height:105px;
+  }
+
+  #contact button{
+    width:100%;
+    justify-self:stretch;
     padding:12px;
   }
 
   #contact .contact-links{
-    gap:6px;
+    gap:8px;
+  }
+
+  #contact .contact-links .btn{
+    flex:1 1 calc(50% - 8px);
+    padding:10px 8px;
+    font-size:11px;
   }
 
   footer{
     font-size:10px;
   }
+
+  #backToTop{
+    width:38px;
+    height:38px;
+    right:13px;
+    bottom:13px;
+  }
 }
+
+/* SMALL PHONES */
+
+@media(max-width:360px){
+
+  .container{
+    width:93%;
+  }
+
+  .nav-links{
+    gap:8px 10px;
+  }
+
+  .nav-links a{
+    font-size:10px;
+  }
+
+  .hero h1{
+    font-size:31px;
+  }
+
+  .buttons .btn{
+    width:100%;
+  }
+
+  #contact .contact-box{
+    padding:15px 12px;
+  }
+
+  #contact .contact-links .btn{
+    flex:1 1 100%;
+  }
+}
+
+/* LARGE DESKTOP */
+
+@media(min-width:1400px){
+  .container{
+    width:min(1120px,90%);
+  }
+}
+
+/* REDUCED MOTION */
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -726,6 +879,7 @@ footer{
 
 <header>
 <nav class="container">
+
 <a class="logo" href="#home">Amzad<span>.</span></a>
 
 <div class="nav-links">
@@ -736,6 +890,7 @@ footer{
 <a href="#resume">Resume</a>
 <a href="#contact">Contact</a>
 </div>
+
 </nav>
 </header>
 
@@ -747,6 +902,7 @@ footer{
 <div class="container hero-grid">
 
 <div class="hero-content">
+
 <div class="eyebrow">HELLO, I'M AMZAD ALI</div>
 
 <h1>Aspiring <span class="accent">Data Analyst</span></h1>
@@ -761,14 +917,18 @@ insights that support better decisions.
 <a class="btn primary" href="#projects">Explore My Projects</a>
 <a class="btn" href="#contact">Send Me a Message</a>
 </div>
+
 </div>
 
 <div class="profile-card">
+
 <img src="amzadali.png" alt="Amzad Ali" class="avatar">
+
 <h2>Amzad Ali</h2>
 <p>Data Analytics | Python | SQL | Power BI</p>
 <p>Lucknow, Uttar Pradesh, India</p>
 <p>Open to entry-level opportunities</p>
+
 </div>
 
 </div>
@@ -807,6 +967,7 @@ My long-term goal is to grow into a Data Scientist.
 
 <div class="section-label">MY TOOLKIT</div>
 <h2>Skills & Technologies</h2>
+
 <p>Tools I practise for data analysis and visualization.</p>
 
 <div class="skills">
@@ -881,7 +1042,7 @@ target="_blank" rel="noopener">GitHub Profile ↗</a>
 
 </div>
 
-<p class="section-intro" style="font-size:11px;margin-top:10px">
+<p class="section-intro" style="font-size:11px;margin-top:12px">
 Replace GitHub Profile links with direct project repository links when available.
 </p>
 
@@ -923,6 +1084,7 @@ Replace GitHub Profile links with direct project repository links when available
 <div class="container reveal">
 
 <div class="contact-box resume-box">
+
 <div class="section-label">MY RESUME</div>
 <h2>Want to Know More?</h2>
 
@@ -936,8 +1098,8 @@ href="/amzad-portfolio/Amzad-Ali-Resume.pdf"
 target="_blank" rel="noopener">
 View / Download Resume
 </a>
-</div>
 
+</div>
 </div>
 </section>
 
@@ -971,10 +1133,12 @@ placeholder="Enter your email" autocomplete="email" required>
 placeholder="Enter subject" required>
 
 <label for="message">Your Message</label>
-<textarea id="message" name="message" rows="3"
+<textarea id="message" name="message" rows="4"
 placeholder="Write your message here..." required></textarea>
 
-<button class="btn primary" type="submit">Send Message ↗</button>
+<button class="btn primary" type="submit">
+Send Message ↗
+</button>
 
 </form>
 
@@ -1059,6 +1223,8 @@ backToTop.classList.toggle("visible",window.scrollY>300);
 }
 
 window.addEventListener("scroll",updateScroll,{passive:true});
+
+updateScroll();
 
 backToTop.addEventListener("click",()=>{
 window.scrollTo({top:0,behavior:"smooth"});
